@@ -34,7 +34,7 @@ details ul{margin:.5rem 0 0;padding-left:1.2rem}.sk{margin:.2rem 0}.sk b{display
 .dk{display:flex;justify-content:center;gap:14px;align-items:center;margin:14px 0 4px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}.creative .card{opacity:1;transform:none}}
 @media print{.tabs,.btn,#portfolio,footer{display:none!important}body{background:#fff;color:#000}a{color:#000}h2{break-after:avoid}}
-@media print{body{font-size:12px;line-height:1.4}.old ul{display:none}h2{margin:.9rem 0 .3rem}.me{width:76px;height:76px}header{padding-top:0}details{padding:.35rem 0}.btn,.dl{display:none!important}}
+@media print{body{font-size:12px;line-height:1.4}h2{margin:.9rem 0 .3rem}.me{width:76px;height:76px}header{padding-top:0}details{padding:.35rem 0}.btn,.dl{display:none!important}.print-link{display:block!important;margin-top:1.2rem;padding-top:.5rem;border-top:1px solid #ccc;font-size:11px;color:#333}}
 
 #portfolio{counter-reset:sec}.sec{counter-increment:sec;counter-reset:card}.card{counter-increment:card}
 .creative .sec>summary{justify-content:flex-start;gap:.6rem}.sec>summary::after{margin-left:auto}
@@ -107,7 +107,7 @@ const P=[
 const $=s=>document.querySelector(s),h=(s)=>s.replace(/&/g,"&amp;");
 $("#resume").innerHTML=`<h2>О себе</h2><p>${R.sum}</p><h2>Опыт работы <button class="btn" id="all">Развернуть всё</button></h2>`+
 R.exp.map((e,i)=>`<details class="${i>3?"old":""}"><summary><div class="r-top"><span class="r-role">${e[1]}</span><span class="per">${e[2]}</span></div><div class="r-org">${e[0]}</div></summary>${e[3].length?`<ul>${e[3].map(b=>`<li>${b}</li>`).join("")}</ul>`:""}</details>`).join("")+
-`<h2>Навыки</h2>${R.sk.map(s=>`<p class="sk"><b>${s[0]}</b> ${s[1]}</p>`).join("")}<h2>Образование</h2>${R.edu.map(e=>`<p class="sk">${e}</p>`).join("")}<h2>Языки</h2><p>${R.lang}</p>`;
+`<h2>Навыки</h2>${R.sk.map(s=>`<p class="sk"><b>${s[0]}</b> ${s[1]}</p>`).join("")}<h2>Образование</h2>${R.edu.map(e=>`<p class="sk">${e}</p>`).join("")}<h2>Языки</h2><p>${R.lang}</p><p class="print-link" hidden>Полная версия резюме и портфолио: <a href="https://shpak-it.pages.dev">https://shpak-it.pages.dev</a></p>`;
 $("#all").onclick=e=>{const ds=[...document.querySelectorAll("#resume details")],o=ds.some(d=>!d.open);ds.forEach(d=>d.open=o);e.target.textContent=o?"Свернуть всё":"Развернуть всё"};
 const card=c=>{const dk=c.deck?`<div class="deck" style="aspect-ratio:${c.dr||1};max-width:${c.dr?240:360}px" tabindex="0" aria-label="Колода карточек">${c.deck.map((x,i)=>`<img src="${x}" alt="Карточка ${i+1} из ${c.deck.length}" draggable="false">`).join("")}</div><div class="dk"><button class="btn pv" aria-label="Назад">←</button><span aria-live="polite" class="cnt">1 из 7</span><button class="btn nx" aria-label="Вперёд">→</button></div>`:"",im=c.img?`<img class="cov" style="object-position:${c.pos||"50% 50%"}" src="${c.img}" alt="">`:"",hd=c.p?`<div class="ph"><span class="av">${c.p[0]}</span><div><b>${c.p[1]}</b><br><span class="meta">${c.m}</span></div></div>`:"";
 return `<article class="card${c.p?" post":""}">${hd}${im}<div class="pb"><h3>${c.t}</h3>${c.p?"":`<p class="meta">${c.m}</p>`}<p>${c.d||""}</p>${c.x?`<img class="xi" src="${c.x}" alt="">`:""}${dk}${c.q?`<blockquote tabindex="0">«${c.q}»</blockquote>`:""}${c.tg?`<button class="btn" data-tg="${c.tg}">Показать оригинальный пост</button> `:""}${c.u?`<a href="${c.u}" target="_blank" rel="noopener">${c.tg?"Открыть в Telegram →":"Читать →"}</a>`:c.nl?"":`<span class="per">ссылка на публикацию появится позже</span>`}</div></article>`};
